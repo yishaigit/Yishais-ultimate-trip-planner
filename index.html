@@ -122,7 +122,7 @@ a.nav-link{display:inline-flex;align-items:center;justify-content:center;min-wid
 </style>
 </head>
 <body>
-<div class="container"><header style="position:relative"><div id="appVersionBadge" style="position:absolute;top:10px;left:14px;background:#ffffffcc;color:#333;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #d7d7d7;z-index:5">גרסה v10.2</div><div><h1>מתכנן הטיולים האולטימטיבי של ישי ונעמה</h1><p id="headerSubtitle">תכננו יחד את הטיול המושלם</p></div></header>
+<div class="container"><header style="position:relative"><div id="appVersionBadge" style="position:absolute;top:10px;left:14px;background:#ffffffcc;color:#333;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #d7d7d7;z-index:5">גרסה v10.3</div><div><h1>מתכנן הטיולים האולטימטיבי של ישי ונעמה</h1><p id="headerSubtitle">תכננו יחד את הטיול המושלם</p></div></header>
 <div class="setup-section" id="setupSection"><h2>🎯 הגדרות טיול חדש</h2><div class="setup-grid"><div class="setup-form"><h3>📍 פרטי הטיול</h3><div class="form-group"><label for="tripName">שם הטיול:</label><input id="tripName" placeholder="למשל: טיול לארגנטינה"></div><div class="form-group"><label for="countryInput">מדינות יעד:</label><div class="countries-list" id="countriesList"></div><div class="country-search-wrap"><div class="country-input-row"><input id="countryInput" autocomplete="off" placeholder="חפש מדינה..." oninput="renderCountrySuggestions()" onkeypress="if(event.key==='Enter'){event.preventDefault();addCountry()}"><button class="btn-add-country" onclick="addCountry()">🔎 בחר</button></div><div id="countrySuggestions" class="country-suggestions"></div></div><div class="location-status">הבחירה מתבצעת ממאגר מדינות מקומי ומשמשת למיקוד המפה.</div></div></div><div class="setup-form"><h3>📅 תאריכי הטיול</h3><div class="form-row"><div class="form-group"><label for="tripStartDate">תאריך התחלה:</label><input type="date" id="tripStartDate"></div><div class="form-group"><label for="tripEndDate">תאריך סיום:</label><input type="date" id="tripEndDate"></div></div><button class="btn-setup" onclick="startTrip()">🚀 התחל לתכנן</button></div><div class="setup-form import-start"><h3>📥 ייבוא תכנון קיים</h3><p style="color:#6b7280;margin-bottom:12px">ייבוא ZIP מלא כולל קבצים. JSON מייבא רק את נתוני התכנון ללא קבצים.</p><div class="form-group"><label for="startDossierImport">ייבוא תיק נסיעה:</label><input type="file" id="startDossierImport" accept=".zip,application/zip"><button class="btn btn-success" style="margin-top:9px" onclick="importTravelDossierFromInput('startDossierImport')">ייבא תיק נסיעה</button></div><div class="form-group"><label for="startZipImport">ייבוא ZIP מלא:</label><input type="file" id="startZipImport" accept=".zip,application/zip"><button class="btn btn-zip" style="margin-top:9px" onclick="importZipFromInput('startZipImport')">ייבא ZIP מלא</button></div><div class="form-group"><label for="startImportData">ייבוא JSON ללא קבצים:</label><textarea id="startImportData" rows="4" placeholder="הדביקו כאן את תוכן קובץ ה-JSON..."></textarea><button class="btn btn-info" style="margin-top:9px" onclick="importJsonAtStart()">טען JSON</button></div></div></div></div>
 <div class="main-content" id="mainContent"><div class="calendar-section"><div class="trip-info"><h3 id="tripInfoName">שם הטיול</h3><p id="tripInfoCountries"></p><p id="tripInfoDates"></p><p id="tripInfoDays"></p><button class="new-trip-btn" onclick="showSetup()">🔄 טיול חדש</button></div><div class="global-search-panel"><label for="globalSearch">🔎 חיפוש בכל התכנון:</label><input id="globalSearch" placeholder="חפש יעד, טיסה, מלון, פעילות, משימה, הוצאה או קובץ..." oninput="renderGlobalSearch()"><div id="globalSearchResults" class="global-search-results"></div></div>
 <div class="stats"><div class="stat-card"><div class="stat-number" id="totalDays">0</div><div class="stat-label">ימי טיול</div></div><div class="stat-card"><div class="stat-number" id="destinationsCount">0</div><div class="stat-label">יעדים</div></div><div class="stat-card"><div class="stat-number" id="plannedDays">0</div><div class="stat-label">ימים מתוכננים</div></div><div class="stat-card"><div class="stat-number" id="flightsCount">0</div><div class="stat-label">טיסות</div></div><div class="stat-card"><div class="stat-number" id="hotelsCount">0</div><div class="stat-label">מלונות</div></div><div class="stat-card"><div class="stat-number" id="filesCount">0</div><div class="stat-label">קבצים</div></div></div>
@@ -1736,7 +1736,7 @@ let shell=document.createElement('div');shell.id='v90ToolShell';shell.className=
 let data=document.createElement('div');data.className='controls v90-data';for(let sel of ['.share-section','.import-section','.info-box','.storage-panel']){let el=controls.querySelector(sel);if(el)data.append(el)}panels.data.append(data);
 let files=controls.querySelector('button[onclick^="openAttachmentsModal("]');if(files){let b=document.createElement('button');b.type='button';b.className=files.className;b.textContent=files.textContent;b.style.marginTop='14px';b.onclick=()=>openAttachmentsModal('trip');shell.append(b)}
 main.prepend(shared,nav);main.append(panels.route,panels.tools,panels.data);
-function switchPanel(k,scroll){if(!panels[k])return;let changed=k!==active;if(changed)scrolls[active]=window.scrollY;active=k;for(let key of Object.keys(panels)){panels[key].hidden=key!==k;let b=$('v90Tab-'+key);b.classList.toggle('active',key===k);b.setAttribute('aria-selected',String(key===k));b.tabIndex=key===k?0:-1}const stats=shared.querySelector('.stats');if(stats)stats.hidden=k!=='route';if(scroll){requestAnimationFrame(()=>{const routeTabs=$('v913RouteTabs');const target=k==='route'&&routeTabs&&routeTabs.getClientRects().length?routeTabs:panels[k];window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-8),behavior:'instant'})})}}
+function switchPanel(k,scroll){if(!panels[k])return;let changed=k!==active;if(changed)scrolls[active]=window.scrollY;active=k;for(let key of Object.keys(panels)){panels[key].hidden=key!==k;let b=$('v90Tab-'+key);b.classList.toggle('active',key===k);b.setAttribute('aria-selected',String(key===k));b.tabIndex=key===k?0:-1}const stats=shared.querySelector('.stats');if(stats)stats.hidden=k!=='route';if(scroll){requestAnimationFrame(()=>{const routeTabs=$('v913RouteTabs');const desktop=window.matchMedia('(min-width:761px)').matches;const target=k==='route'&&routeTabs&&routeTabs.getClientRects().length?routeTabs:(desktop?nav:panels[k]);window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-8),behavior:'instant'})})}}
 window.v90SwitchSection=switchPanel;nav.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let keys=Object.keys(panels),i=keys.indexOf(active);i=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowLeft'?1:-1)+3)%3;switchPanel(keys[i],false);$('v90Tab-'+keys[i]).focus()});
 document.addEventListener('click',()=>{userTurn=true;queueMicrotask(()=>userTurn=false)},true);
 let oldTab=window.showPlanningTab;window.showPlanningTab=function(){if(userTurn)switchPanel('tools',false);return oldTab.apply(this,arguments)};
@@ -1794,7 +1794,75 @@ if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(
 window.v913ShowRouteList=function(id){if(typeof window.v90SwitchSection==='function')window.v90SwitchSection('route',false);select(id,true)};
 window.v913RevealRouteItem=function(el){if(!mobile||!el||!root.contains(el))return;const record=records.find(r=>r.node.contains(el));if(!record&&!grid.contains(el))return;if(typeof window.v90SwitchSection==='function')window.v90SwitchSection('route',false);select(record?record.id:'overview',false)};
 layout();
-})();</script><style id="v914-compact-mobile-controls">
+})();</script><style id="v103-desktop-previews">
+@media screen and (min-width:761px){
+.v90-route>.controls{align-self:start}
+#v103Previews{display:flex;flex-direction:column;gap:16px;margin-top:20px;min-width:0;max-width:100%}
+#v103Previews>.list-box{margin:0;padding:16px 20px;min-width:0;max-width:100%}
+#v103Previews>.list-box>h3{margin:0 0 10px}
+#v103Previews [data-v103-strip]{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+#v103Previews [data-v103-strip]>p,#v103Previews .v103-empty{flex:1 1 auto;margin:6px 0 0;color:#6b7280}
+#v103Previews [data-v103-strip]>:is(.destination-item,.hotel-item,.flight-item,.car-item){flex:0 0 380px;width:380px;max-width:380px;margin:0;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column}
+#v103Previews :is(.destination-item,.hotel-item,.flight-item,.car-item)>.row-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start;flex:1 1 auto;gap:12px;width:100%}
+#v103Previews :is(.destination-item,.hotel-item,.flight-item,.car-item)>.row-header>div:first-child{flex:1 1 auto;min-width:0;width:100%}
+#v103Previews :is(.destination-item,.hotel-item,.flight-item,.car-item)>.row-header>.item-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:6px;width:100%!important;max-width:100%;margin:auto 0 0;align-items:stretch;flex:none}
+#v103Previews .item-actions>button{grid-row:2;width:100%!important;min-width:0;max-width:100%;margin:0;padding:8px 6px;white-space:nowrap;flex:none!important}
+#v103Previews .item-actions>.edit-btn{grid-column:1}
+#v103Previews .item-actions>.file-btn{grid-column:2}
+#v103Previews .item-actions>.delete-btn{grid-column:3}
+#v103Previews .item-actions>.nav-inline{grid-row:1;grid-column:1/-1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%!important;max-width:100%;min-width:0}
+#v103Previews .nav-inline .v666-pair,#v103SubContent .nav-inline .v666-pair{display:contents!important}
+#v103Previews .nav-link{width:auto!important;min-width:0!important;margin:0!important;padding:7px 6px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:.84rem;box-sizing:border-box}
+#v103Previews .nav-link[href*="google.com/maps"]::after{content:"Google Maps";font-weight:600}
+#v103Previews .nav-link[href*="waze.com"]::after{content:"Waze";font-weight:600}
+#v103SubContent>.sub-item{flex:0 0 380px;width:380px;max-width:380px;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;scroll-snap-align:start;box-sizing:border-box}
+#v103SubContent>.sub-item>span:first-child{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-weight:700;line-height:1.5}
+#v103SubContent>.sub-item>span:first-child[data-v103-parent]::before{content:attr(data-v103-parent);display:block;margin-bottom:2px;font-size:.76rem;font-weight:600;color:#6b7280}
+#v103SubContent .sub-note{display:block;margin-top:4px;font-weight:400}
+#v103SubContent .sub-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:auto;align-items:stretch}
+#v103SubContent .sub-actions>.nav-inline{display:contents}
+#v103SubContent .sub-actions .nav-link{grid-row:1;width:auto!important;min-width:0!important;margin:0!important;padding:7px 6px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;font-size:.84rem}
+#v103SubContent .sub-actions .nav-link[href*="google.com/maps"]::after{content:"Google Maps";font-weight:600}
+#v103SubContent .sub-actions .nav-link[href*="waze.com"]::after{content:"Waze";font-weight:600}
+#v103SubContent .sub-actions>.mini-btn{grid-row:2;min-width:0;padding:7px 6px;font-size:.84rem;background:#374151;white-space:nowrap}
+#v103SubContent .sub-actions>.mini-btn[onclick^="editSubDestination"]{grid-column:1}
+#v103SubContent .sub-actions>.mini-btn[onclick^="openAttachmentsModal"]{grid-column:2;background:#475569}
+#v103SubContent .sub-actions>.mini-delete{grid-column:3;background:#9ca3af}
+#v103SubContent .mini-btn[onclick^="editSubDestination"] .v100-original-label::before{content:"✏️ "}
+#v103SubContent .mini-btn[onclick^="openAttachmentsModal"] .v100-original-label::after{content:" קבצים"}
+.destination-item>.sub-destinations:empty{display:none}
+}
+@media print{#v103Previews [data-v103-strip]{flex-wrap:wrap;overflow:visible}}
+</style>
+<script id="v103-desktop-previews-js">(function(){
+const root=document.getElementById('v90Panel-route'),grid=root&&root.querySelector('.v90-route');if(!root||!grid)return;
+const mq=window.matchMedia('(min-width:761px)');
+const nodes=['destinationsContent','flightsContent','hotelsContent','carsContent'].map(id=>{const c=document.getElementById(id);return{id,content:c,box:c&&c.closest('.list-box')}});
+if(nodes.some(n=>!n.box))return;
+const [dest,flights,hotels,cars]=nodes;
+const desk=document.createElement('div');desk.id='v103Previews';grid.after(desk);
+const subBox=document.createElement('div');subBox.className='list-box';subBox.id='v103SubBox';subBox.innerHTML='<h3>📍 תתי־היעדים המתוכננים:</h3><div id="v103SubContent"></div>';
+const subContent=subBox.querySelector('#v103SubContent');
+const seen=new WeakSet();let raf=0,wasDesktop=false;
+function subDate(btn){const m=(btn?.getAttribute('onclick')||'').match(/editSubDestination\(\s*'?(-?\d+)'?\s*,\s*'?(-?\d+)'?\s*\)/);if(!m||typeof destinations==='undefined')return '';const d=destinations.find(x=>String(x.id)===m[1]);const s=d&&(d.subDestinations||[]).find(x=>String(x.id)===m[2]);return s&&s.date||''}
+function setEmpty(){if(!subContent.children.length){const p=document.createElement('p');p.className='v103-empty';p.textContent='עדיין לא נוספו תתי־יעדים.';subContent.append(p)}}
+function syncSubs(){
+if(!mq.matches)return;
+const items=[...dest.content.querySelectorAll(':scope>.destination-item')];
+const fresh=items.filter(i=>!seen.has(i));items.forEach(i=>seen.add(i));
+const holders=items.flatMap(i=>[...i.querySelectorAll('.sub-item')].map((s,n)=>({s,n,parent:i.querySelector('.item-title')?.textContent.trim()||'',date:subDate(s.querySelector('button[onclick^="editSubDestination("]'))})));
+if(!holders.length&&!fresh.length&&items.length)return;
+subContent.replaceChildren();
+holders.sort((a,b)=>(a.date||'~').localeCompare(b.date||'~')||a.n-b.n).forEach(h=>{const t=h.s.querySelector(':scope>span:first-child');if(t&&h.parent)t.dataset.v103Parent=h.parent;subContent.append(h.s)});
+setEmpty()}
+function layout(){
+if(mq.matches){[dest.box,subBox,flights.box,hotels.box,cars.box].forEach(n=>desk.append(n));[dest,flights,hotels,cars].forEach(n=>n.content.dataset.v103Strip='1');subContent.dataset.v103Strip='1';wasDesktop=true;syncSubs()}
+else{subBox.remove();[dest,flights,hotels,cars].forEach(n=>delete n.content.dataset.v103Strip);if(wasDesktop){wasDesktop=false;subContent.replaceChildren();try{if(typeof refresh==='function')refresh()}catch(e){}}}}
+new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;syncSubs()})}).observe(dest.content,{childList:true,subtree:true});
+if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);
+layout();
+})();</script>
+<style id="v914-compact-mobile-controls">
 @media screen and (max-width:760px){
 #mainContent>.v90-shared{padding:10px;margin-bottom:8px}
 .v90-shared .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:8px 0 0!important}
